@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#CDB4DB" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='.9em' font-size='52'%3E5%3C/text%3E%3C/svg%3E" />
   <title>Մաթեմատիկական Մարտ (5–9-րդ դասարաններ) — Pastel Dreamland</title>
   <style>
     :root {
@@ -200,8 +202,8 @@
         return { grade: "5-րդ դասարան", topic: "Կոտորակի մասը թվից", q: `Հաշվիր ${whole}-ի ${num}/${den} մասը։`, ans, hint: `Բաժանիր ${whole}-ը ${den}-ի և բազմապատկիր ${num}-ով։`, explain: `${num}/${den} · ${whole} = ${ans}` };
       }
       if (g === "6") {
-        const x = rand(2, 12), k = rand(2, 5), a = rand(2, 6);
-        return { grade: "6-րդ դասարան", topic: "Համամասնություն", q: `Գտիր x-ը․ ${a} / ${a*k} = x / ${x*k}`, ans: x, hint: `Օգտագործիր խաչաձև արտադրյալի հատկությունը։`, explain: `x = ${x}` };
+        const k = rand(2, 5), a = rand(2, 6), c = rand(2, 8), x = c * k;
+        return { grade: "6-րդ դասարան", topic: "Համամասնություն", q: `Գտիր x-ը․ ${a} / ${a*k} = ${c} / x`, ans: x, hint: `Օգտագործիր խաչաձև արտադրյալի հատկությունը․ ${a} · x = ${a*k} · ${c}։`, explain: `${a} · ${x} = ${a*k} · ${c}` };
       }
       if (g === "7") {
         const a = rand(2, 9), x = rand(-5, 10), b = rand(-12, 12), c = a * x + b;
@@ -275,6 +277,9 @@
       const raw = document.getElementById("answerInput").value;
       if (raw === "") return;
       finishQuestion(Number(raw) === current.ans, `Սխալ է (ճիշտը՝ ${current.ans})`);
+    });
+    document.getElementById("answerInput").addEventListener("keydown", (event) => {
+      if (event.key === "Enter") document.getElementById("submitBtn").click();
     });
     document.getElementById("hintBtn").addEventListener("click", () => {
       if (!current) return;
